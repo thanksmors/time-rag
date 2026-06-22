@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "time-rag"
+version = "0.1.0"
+description = "A time-aware, self-healing RAG knowledge base"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pydantic>=2",
+]
+
+[project.optional-dependencies]
+# Real Claude backend for claim extraction / conflict classification / answers.
+llm = ["anthropic>=0.69"]
+# Semantic embeddings (default is the dependency-free hashing embedder).
+embeddings = ["sentence-transformers>=2.2"]
+# Production vector backend; auto-used when importable.
+chroma = ["chromadb>=0.5"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+time-rag = "cli:main"
+
+[tool.setuptools]
+py-modules = ["cli"]
+packages = ["time_rag"]
